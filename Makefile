@@ -70,7 +70,7 @@ prepare:
 		Darwin) bad_fmt='ELF' ;; \
 		*) bad_fmt='Mach-O' ;; \
 	esac; \
-	if find . deps/secp256k1 deps/libsodium -type f -name '*.o' -exec file {} + 2>/dev/null | grep -vq "$$bad_fmt"; then \
+	if find . deps/secp256k1 deps/libsodium -type f -name '*.o' -exec file {} + 2>/dev/null | grep -q "$$bad_fmt"; then \
 		echo "  CLEAN stale foreign build outputs"; \
 		$(MAKE) clean; \
 	fi
@@ -93,7 +93,10 @@ configurator: configurator.c
 
 clean:
 	rm -f nostril configurator *.o *.a config.h
-	rm -rf deps/secp256k1
+	@# never rm -rf deps/secp256k1: it is a submodule working tree, and
+	@# deleting it turned every prepare-triggered clean into a re-clone
+	@# roulette (the inverted grep above used to fire on every build).
+	rm -rf deps/secp256k1/src/.libs deps/secp256k1/src/*.lo deps/secp256k1/*.la 2>/dev/null || true
 
 tags: fake
 	ctags *.c *.h
