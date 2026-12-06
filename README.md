@@ -1,5 +1,18 @@
 nostril(1)
 
+> **Fork status:** this is RandyMcMillan's fork of jb55/nostril, vendored
+> into [c-ipfs](https://github.com/RandyMcMillan/c-ipfs) as the
+> *differential-test reference* for c-ipfs's own `nostr/` module — the
+> gates (`test_nostril.sh`, `test_nostril_nip34.sh`) cross-check c-ipfs
+> event generation against this independent implementation. It has
+> diverged from upstream: build glue (`configurator`, the
+> `config.h`/`libsecp256k1.a` make targets), packaging of `sha256.o` and
+> `libsecp256k1.a` for the parent build. c-ipfs library code does NOT
+> include anything from this repo — its canonical copies live at
+> c-ipfs `secp256k1/` (root submodule, bitcoin-core pinned) and
+> c-ipfs `crypto/` + `include/ipfs/crypto/` (`sha256`, `hex`, `random`).
+> Keep this tool standalone-buildable; that independence is the point.
+
 # NAME
 
 nostril - generate nostr events
